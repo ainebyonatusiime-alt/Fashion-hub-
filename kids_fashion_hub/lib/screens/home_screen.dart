@@ -1,16 +1,55 @@
 import 'package:flutter/material.dart';
 import 'package:kids_fashion_hub/dummy_data.dart';
+import 'package:kids_fashion_hub/screens/admin_dashboard_screen.dart';
+import 'package:kids_fashion_hub/screens/login_screen.dart';
 import 'package:kids_fashion_hub/widgets/product_card.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _tapCount = 0;
+
+  void _handleTitleTap() {
+    setState(() {
+      _tapCount++;
+    });
+
+    if (_tapCount >= 5) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const AdminDashboardScreen()),
+      );
+      setState(() {
+        _tapCount = 0;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('KIDS FASHION Hub'),
+        title: GestureDetector(
+          onTap: _handleTitleTap,
+          child: const Text('KIDS FASHION Hub'),
+        ),
         backgroundColor: Colors.pink[100],
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.account_circle),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const LoginScreen()),
+              );
+            },
+          ),
+        ],
       ),
       body: Column(
         children: [

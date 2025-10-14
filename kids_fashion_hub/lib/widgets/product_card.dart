@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:kids_fashion_hub/models/product.dart';
+import 'package:kids_fashion_hub/screens/product_detail_screen.dart';
 
 class ProductCard extends StatelessWidget {
   final Product product;
@@ -10,26 +11,36 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Column(
-        children: [
-          Expanded(
-            child: Platform.environment.containsKey('FLUTTER_TEST')
-                ? Container()
-                : Image.network(
-                    product.imageUrl,
-                    fit: BoxFit.cover,
-                  ),
+    return InkWell(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ProductDetailScreen(product: product),
           ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Text(
-              product.name,
-              style: const TextStyle(fontWeight: FontWeight.bold),
+        );
+      },
+      child: Card(
+        child: Column(
+          children: [
+            Expanded(
+              child: Platform.environment.containsKey('FLUTTER_TEST')
+                  ? Container()
+                  : Image.network(
+                      product.imageUrl,
+                      fit: BoxFit.cover,
+                    ),
             ),
-          ),
-          Text('\$${product.price.toStringAsFixed(2)}'),
-        ],
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text(
+                product.name,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+            Text('\$${product.price.toStringAsFixed(2)}'),
+          ],
+        ),
       ),
     );
   }

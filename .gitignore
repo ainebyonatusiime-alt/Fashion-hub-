@@ -79,3 +79,6 @@ unlinked_spec.ds
 
 # macOS
 **/macos/Flutter/ephemeral/
+
+# Node.js related
+node_modules/
